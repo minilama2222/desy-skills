@@ -1,6 +1,6 @@
 ---
 name: desy-design-match
-description: "Afina una página DESY contra su imagen de referencia: mide anchos, tipografía y márgenes y los lleva a los tokens del sistema. Úsala SIEMPRE que se maquete una página DESY a partir de una imagen (mockup, captura, referencia.png), antes de darla por terminada, aunque nadie diga que algo no coincide; y también cuando la implementación no coincida con la referencia («no coincide con el gold», «afinar», «spacing o tipografía mal»). Incluye las convenciones responsive del gold (c-h1 lg:c-h0, c-h3 lg:c-h2, -mt-base c-paragraph-base lg:c-paragraph-lg). NO es la fuente de verdad de los tokens (eso es desy-styles-reference)."
+description: "Lee una imagen de referencia DESY y afina la página contra ella: mide anchos, tipografía y márgenes y los lleva a los tokens del sistema. Se usa DOS veces al maquetar desde una imagen: al empezar, para leer las medidas del mockup antes de escribir código, y al terminar, para verificar la página y afinarla antes de darla por terminada, aunque nadie diga que algo no coincide; y también cuando la implementación no coincida con la referencia («no coincide con el gold», «afinar», «spacing o tipografía mal»). Incluye las convenciones responsive del gold (c-h1 lg:c-h0, c-h3 lg:c-h2, -mt-base c-paragraph-base lg:c-paragraph-lg). NO es la fuente de verdad de los tokens (eso es desy-styles-reference)."
 ---
 
 # desy-design-match
@@ -8,14 +8,30 @@ description: "Afina una página DESY contra su imagen de referencia: mide anchos
 Workflow de **fidelidad visual**: cómo acercarse a una imagen de referencia (gold HTML servible, mockup, captura de Figma) cuando se está implementando una página del sistema de diseño DESY. Complementa a `desy-styles-reference` (que es la fuente de verdad de los tokens).
 
 ## Cuándo usarla
-- **Triggers:** *"no coincide con el gold"*, *"esto se ve raro"*, *"afinar visualmente"*, *"fidelidad visual"*, *"spacings están mal"*, *"tipografía no encaja"*, *"margen de más/menos"*, *"comparar gold vs implementación"*, *"captura side-by-side"*, *"viewport canónico"*.
-- **Cargar:** siempre que haya imagen de referencia, tras `desy-implement-*` y antes de `desy-validate-accessibility`, **aunque la página parezca bien**. La invoca `desy-preflight-check` como paso 4 de su secuencia.
-- **NO usar para:** 1ª pasada (esqueleto), consultar token (→ `desy-styles-reference`), diferencia funcional no visual, plantilla incorrecta (→ `desy-choose-page-template` primero).
+- **Triggers:** *"no coincide con el gold"*, *"esto se ve raro"*, *"afinar visualmente"*, *"fidelidad visual"*, *"spacings están mal"*, *"tipografía no encaja"*, *"margen de más/menos"*, *"comparar gold vs implementación"*, *"captura side-by-side"*, *"viewport canónico"*, *"cómo mido esta referencia"*, *"qué tamaño tiene este h1 en el mockup"*.
+- **Cargar:** siempre que haya imagen de referencia. Y **dos veces** en una página maquetada desde cero: una para leer la referencia (Momento 1) y otra para verificar la página (Momento 2). La invoca `desy-preflight-check` como paso 4 de su secuencia.
+- **NO usar para:** consultar token (→ `desy-styles-reference`), diferencia funcional no visual, plantilla incorrecta (→ `desy-choose-page-template` primero).
+
+## Dos momentos (lee **y** verifica)
+
+Este skill se usa **dos veces** cuando maquetas una página a partir de una imagen. Saltarse el Momento 1 es maquetar a ojo; saltarse el Momento 2 es entregar sin haber medido la página que entregas.
+
+| Momento | Cuándo | Qué sacas | Sección de este skill |
+|---|---|---|---|
+| **1 — Leer la referencia** | con la imagen delante, **antes de escribir código** | tipografía, anchos, gaps y distancias en tokens: la lista de medidas que la implementación debe cumplir | «Medidas canónicas», «Convenciones tipográficas del gold», «Gramática visual → clases», «Tipos de referencia» |
+| **2 — Verificar la página** | con la página ya implementada, **antes de darla por terminada** y antes de `desy-validate-accessibility` | la comparativa gold-vs-implementación y el fix de cada discrepancia ≥ 4 px | «Workflow iterativo de fidelidad visual», «Cómo investigar discrepancias» |
+
+**Invoca el skill en cada momento, aunque ya lo hayas invocado en el otro.** Si al leer la referencia ya cargaste este skill, vuelve a invocarlo al terminar la implementación para el Momento 2: la página que se entrega es la que se midió, y como la implementación cambia después de la lectura, la verificación del Momento 1 no la cubre.
 
 ## Posición en el workflow DESY
-Paso **4** de la secuencia de `desy-preflight-check` — después de `desy-implement-*`, antes de `desy-validate-accessibility`.
+- **Momento 1:** antes de `desy-implement-*` — con `desy-component-recognizer`, que dice *qué* componentes hay; este skill dice *qué medidas* tienen.
+- **Momento 2:** paso **4** de la secuencia de `desy-preflight-check` — después de `desy-implement-*`, antes de `desy-validate-accessibility`.
 
 ## Errores típicos que evita
+- ❌ **Usar este skill solo para leer la referencia e implementar después «a ojo».**
+  Leer el mockup es el Momento 1, no el trabajo entero: hay que **volver** a medir
+  la página ya implementada (Momento 2). La página que se entrega es la que se
+  midió; una lectura previa no verifica nada.
 - ❌ **`mb-sm` en h1 sin verificar `-mt-X` del siguiente** (overlap): benchmark 2026-06-08 documentó que `c-h1` (mb-lg 28px) + `-mt-base` (-16px) en el lead da 12px limpios. Sobreescribir rompe la fórmula.
 - ❌ **Viewport 1265×... en lugar de 1280×900**: produce layouts distintos aunque el HTML sea idéntico. La causa: viewport por defecto de algunas herramientas queda por debajo del breakpoint `lg:` (1024px).
 - ❌ **Viewport 1280×900 que corta el footer fuera**: el viewport estándar NO incluye el footer en la mayoría de páginas. Usar `--window-size=1280,4000` y recortar al alto real con Python+PIL.

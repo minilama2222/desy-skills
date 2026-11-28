@@ -26,13 +26,13 @@ Paso **0** y **orquestador** de la cadena. Esta skill no termina al detectar el 
 | 1 | `desy-component-recognizer` | Si hay imagen de referencia | Decide componente, variante, tamaño y fieldsets antes de escribir código |
 | 2 | `desy-choose-page-template` | Siempre | La plantilla trae header, footer y el espacio superior del contenido |
 | 3 | `desy-implement-pattern`, `desy-implement-layout-patterns`, `desy-implement-component` | Según la tabla del recognizer: patrón, estructura (fieldset, grid, acciones) o componente suelto | Las reglas de fieldset, acciones de página, tamaños y anchos están ahí |
-| 4 | `desy-design-match` | Siempre que haya imagen, antes de dar la página por terminada | Mide tipografía, anchos y márgenes contra la referencia y los lleva al token |
+| 4 | `desy-design-match` | **Dos veces** si hay imagen: una antes de implementar (leer las medidas del mockup) y otra antes de dar la página por terminada (verificar y afinar) | Mide tipografía, anchos y márgenes contra la referencia y los lleva al token |
 | 5 | `desy-validate-accessibility` | Siempre, al final | Checklist sin servidor: fieldsets, un solo h1, labels, skip-link |
 | — | `desy-styles-reference` | Cada vez que vayas a escribir una clase de utilidad que no sale de una macro (`mb-`, `gap-`, `w-`, `max-w-`, `grid-cols-`, `text-`) | Evita Tailwind por defecto y valores arbitrarios en px |
 
 Si `PROYECTO_NO_EXISTE`, antes va `desy-scaffold-project` (Paso 2). `desy-choose-library` solo si la librería no está decidida. Si el destino es `desy-angular`, `desy-angular-translator` va después del paso 5.
 
-**Regla:** la página **no está terminada** hasta haber invocado `desy-design-match` y `desy-validate-accessibility` y haber pasado el checklist de salida (Paso 5). Un build en verde no es «terminado».
+**Regla:** la página **no está terminada** hasta haber invocado `desy-design-match` (su Momento 2, sobre la página ya implementada) y `desy-validate-accessibility` y haber pasado el checklist de salida (Paso 5). Un build en verde no es «terminado». Un `desy-design-match` del Momento 1 (solo leer la referencia) **no** cumple el paso 4: hay que volver a invocarlo sobre la página.
 
 ## Cómo aplicar
 
