@@ -34,6 +34,47 @@ Si `PROYECTO_NO_EXISTE`, antes va `desy-scaffold-project` (Paso 2). `desy-choose
 
 **Regla:** la página **no está terminada** hasta haber invocado `desy-design-match` **sobre la página ya implementada** (su última vuelta) y `desy-validate-accessibility`, y haber pasado el checklist de salida (Paso 5). Un build en verde no es «terminado». Una invocación que solo leyó la referencia **no** cumple el paso 4: hay que volver a invocarlo sobre el HTML que se entrega.
 
+## Plan de página: el estado fuera de la conversación
+
+Cuando la tarea sea **maquetar una página**, el orden no se fía a la memoria:
+escribe el plan en `.desy/<pagina>.plan.md` y **relee el paso que toca antes de
+cada invocación**. Es el mismo orden de la tabla de arriba, con la evidencia de
+cada paso.
+
+Al empezar, crea `.desy/` si no existe y el plan con los cinco pasos:
+
+```md
+# Plan de <pagina>
+
+## Pasos
+- [ ] preflight-check
+- [ ] choose-page-template
+- [ ] implement-*
+- [ ] design-match
+- [ ] validate-accessibility
+```
+
+Reglas:
+
+1. **Antes de invocar** una skill de la secuencia, relee el plan y comprueba que
+   el paso anterior está hecho. Si no lo está, vuelve a él.
+2. **Al volver** de cada skill, marca su paso con `[x]` y la evidencia en la
+   misma línea:
+   - `preflight-check — plan creado`
+   - `choose-page-template — plantilla: <id>`
+   - `implement-* — fichero: src/<pagina>.html` (el nombre real del skill que
+     invocaste)
+   - `design-match — tabla: <N> filas, <M> bloqueantes`
+   - `validate-accessibility — h1 ✓ fieldset ✓ labels ✓ skip-link ✓`
+3. Si te saltas un paso, no lo dejes en blanco: escribe
+   `desviación: <paso> — <motivo>` en el plan. Es la única salida del flujo.
+4. Al terminar, escribe `LISTO` solo si los cinco pasos están hechos o
+   declarados como desviación.
+
+El plan es **estado**, no un entregable: no lo pongas en `src/` ni en `dist/`.
+No necesita shell: se escribe y se lee con las herramientas de ficheros. El
+nombre del plan es el mismo que el de la página (`src/<pagina>.html`).
+
 ## Cómo aplicar
 
 ### Paso 1: Detección de existencia del proyecto
@@ -74,7 +115,7 @@ Devuelve al usuario:
 
 ### Paso 4: Encadena las skills con `Skill`
 
-Con el proyecto identificado, invoca con la herramienta `Skill` las skills de la secuencia de «Posición en el workflow DESY», en ese orden:
+Con el proyecto identificado, invoca con la herramienta `Skill` las skills de la secuencia de «Posición en el workflow DESY», en ese orden. Antes de la primera invocación, crea el plan de página (ver «Plan de página»); antes de cada una, relee el paso que toca:
 
 1. Si hay imagen (screenshot, mockup, `referencia.png`): `desy-component-recognizer` **antes** de escribir código. Su tabla de salida (componente, variante, tamaño, fieldset) es la lista de trabajo.
 2. `desy-choose-page-template`.
