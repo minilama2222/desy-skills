@@ -52,11 +52,18 @@ Al empezar, crea `.desy/` si no existe y el plan con los cinco pasos:
 - [ ] implement-*
 - [ ] design-match
 - [ ] validate-accessibility
+
+## Testigos
+- preflight-check: plan creado
+- choose-page-template: plantilla: <id>
+- implement-*: fichero: src/<pagina>.html
+- design-match: tabla: <N> filas, <M> bloqueantes
+- validate-accessibility: h1 ✓ fieldset ✓ labels ✓ skip-link ✓
 ```
 
 Trabaja el **primer paso sin `[x]`**: cada paso está bloqueado por el anterior.
-Antes de invocarlo, relee el plan; al volver, escribe su **testigo** y márcalo
-solo si cumple el criterio:
+Antes de invocarlo, relee el plan; al volver, marca el paso en `## Pasos` y
+escribe su **testigo** en `## Testigos`. Márcalo solo si cumple el criterio:
 
 | Paso | Testigo | Está hecho cuando |
 |---|---|---|
@@ -66,9 +73,11 @@ solo si cumple el criterio:
 | `design-match` | `tabla: <N> filas, <M> bloqueantes` | la **última** vuelta, sobre el HTML final, deja `0 bloqueantes` o una desviación declarada |
 | `validate-accessibility` | `h1 ✓ fieldset ✓ labels ✓ skip-link ✓` | los cuatro pasan |
 
-`design-match` puede llamarse **varias veces**: una línea por vuelta, o la misma
-línea actualizada. La que cierra el paso es la **última**, sobre el HTML final;
-las vueltas anteriores pueden tener bloqueantes.
+`design-match` puede llamarse **varias veces**: una línea por vuelta en
+`## Testigos`, o la misma línea actualizada. La que cierra el paso es la
+**última**, sobre el HTML final; las vueltas anteriores pueden tener
+bloqueantes. La línea final es `tabla: <N> filas, 0 bloqueantes`: la historia de
+correcciones va en `## Notas`, no en el testigo.
 
 Márcalo solo si cumple el criterio; si no, escribe
 `desviación: <paso> — <motivo>` o vuelve al paso. Al terminar, escribe `LISTO`
