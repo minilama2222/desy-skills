@@ -31,8 +31,22 @@ Paso **3** de la secuencia de `desy-preflight-check` — en paralelo con `desy-i
 - ❌ **Cards con `<div>` en lugar de `<ul>/<li>`**: la semántica de lista es importante.
 - ❌ **`flex-column-reverse` (con guion)**: bug del repo oficial. La clase correcta es `flex-col-reverse`.
 
-## Siguiente skill típica
-→ **`desy-design-match`** (afinar visualmente). Si la estructura usa componentes sueltos: `desy-implement-component`. Si dudas de token de spacing: `desy-styles-reference`. Tras afinar: `desy-validate-accessibility`. Si target es Angular: `desy-angular-translator`.
+## Siguiente paso obligatorio
+
+Escribir el código no termina la página. Antes de darla por entregada:
+
+1. **`desy-design-match`** — si hay referencia visual, la última vuelta sobre la
+   página ya implementada. Sin ella no sabes si lo que has escrito se parece a lo
+   que te pidieron.
+2. **`desy-validate-accessibility`** — el checklist sobre el HTML final.
+
+Las dos son invocaciones, no recordatorios: leer el nombre no las ejecuta. Una
+entrega con el build en verde pero sin estas dos no está terminada; decirlo es
+parte del trabajo.
+
+Otros caminos: si la estructura usa componentes sueltos, `desy-implement-component`; si dudas de un token de spacing, `desy-styles-reference`.
+
+Si target es Angular: `desy-angular-translator`.
 
 ## Paso 0: ¿tienes referencia visual? Bucle "compara → busca ejemplo → aplica tuneando"
 
@@ -128,20 +142,34 @@ El legend SIEMPRE va con `class="sr-only"`:
 </div>
 ```
 
-- **Las columnas de mobile son las de la referencia.** Si la página oficial apila los campos a una columna, se omite `grid-cols-*` y cada item va a su fila; si los pone a dos —el paso 1 del formulario de identidad—, se escribe `grid-cols-2`. En desktop manda `lg:grid-cols-N`.
-- **El gap es el de la referencia, medido con `desy-design-match`.** 28 px entre columnas → `gap-lg` (1.75rem), como en el paso 1 del formulario oficial; 16 px → `gap-x-base` (1rem), como en el formulario denso y en el grid anidado de campos cortos. Los dos son tokens de `desy-styles-reference`; nunca `gap-x-4` ni un valor arbitrario.
-- **No inventes una rejilla para la intro.** En el gold oficial, la intro y los campos comparten la rejilla madre: la intro es un hijo `col-span-2 lg:col-span-3`. Una rejilla extra delante se convierte en la primera rejilla de la página y rompe la fidelidad.
+- **La rejilla madre de la página es la retícula DESY: 4 columnas en escritorio (`lg`) y 2 en móvil.** Se escribe siempre `grid grid-cols-2 lg:grid-cols-4 gap-lg`; no se elige un número de columnas distinto por página. Los hijos se reparten con `col-span-*` / `lg:col-span-*` sobre esas 4 columnas:
+  - 100%: `col-span-2 lg:col-span-4`.
+  - 50 / 50: `col-span-1 lg:col-span-2` en cada hijo.
+  - 75 / 25: `col-span-2 lg:col-span-3` + `col-span-2 lg:col-span-1`.
+  - Cuatro cuartos: `col-span-1 lg:col-span-1` en cada hijo.
+  - Mixto (1 corto + 2 largos): `col-span-2 lg:col-span-1` + `col-span-2 lg:col-span-1` + `col-span-2 lg:col-span-2`.
+
+  En móvil sólo hay dos combinaciones: una columna (`col-span-2`) o dos (`col-span-1`). No uses `grid-cols-1`, no omitas `grid-cols-2` y no cambies el número de columnas de la rejilla madre por otro.
+
+  **Esto vale para la rejilla madre, no para las rejillas anidadas.** Una fila de campos cortos dentro de un grupo puede llevar su propia rejilla, y seguirá el patrón del catálogo para ese caso (p. ej. `grid lg:grid-cols-5 gap-x-base` para `input(1) + select(col-span-2) + select(col-span-2)`, como en el formulario de dirección postal). Lo que no cambia es la rejilla que estructura la página.
+
+- **El gap de la retícula es `gap-lg`** (1.75rem, 28 px). En una rejilla anidada de campos cortos puede ser `gap-x-base` (1rem, 16 px) si la referencia separa eso; nunca `gap-x-4` ni un valor arbitrario. `gap-base` no es el gap de la retícula madre.
+- **No inventes una rejilla para la intro.** Si la referencia pone la intro y los campos en la misma rejilla, la intro es un hijo con `col-span-*`; una rejilla extra delante se convierte en la primera de la página y rompe la fidelidad.
 - Separación vertical entre filas viene de `gap-y-*` del form padre (no del grid).
 
-### Selección de `lg:grid-cols-N`
+Fuente: [Retícula — DESY](https://desy.aragon.es/estilos-reticula.html).
 
-| Caso de uso | Columnas | Razón |
+### Reparto de la retícula (siempre 4 columnas en `lg`)
+
+| Reparto | Rejilla | Hijos |
 |---|---|---|
-| 2 campos lado a lado en desktop | `lg:grid-cols-2` | Inputs variables (email + confirmar) |
-| Formulario denso (4 campos cortos) | `lg:grid-cols-4` | Como Paso 3: Tipo de vía + Vía + ... |
-| Grid mixto (1 corto + 2 largos) | `lg:grid-cols-5` | Como Paso 3 Ubicación: CP + Provincia + Municipio |
+| 100% | `grid-cols-2 lg:grid-cols-4` | `col-span-2 lg:col-span-4` |
+| 50 / 50 | `grid-cols-2 lg:grid-cols-4` | `col-span-1 lg:col-span-2` cada uno |
+| 75 / 25 | `grid-cols-2 lg:grid-cols-4` | `col-span-2 lg:col-span-3` + `col-span-2 lg:col-span-1` |
+| Cuatro cuartos | `grid-cols-2 lg:grid-cols-4` | `col-span-1 lg:col-span-1` cada uno |
+| 1 corto + 2 largos | `grid-cols-2 lg:grid-cols-4` | `col-span-2 lg:col-span-1` + `col-span-2 lg:col-span-1` + `col-span-2 lg:col-span-2` |
 
-**Regla práctica:** cuenta cuántas columnas CABEN en el contenido más ancho. Si tus inputs más anchos ocupan 3 de 4 columnas (e.g. Vía), los demás ocupan el resto (Tipo de vía = 1 col).
+**Regla práctica:** el número de columnas no cambia; cambia el reparto. Si tus inputs más anchos ocupan 3 de 4 columnas, los demás ocupan el resto.
 
 ### Items del grid: `col-span-*`
 
@@ -276,7 +304,7 @@ El patrón `mt-base mb-base lg:mt-0 lg:mb-0` solo aplica cuando los inputs está
     <p class="c-paragraph-base mb-0 text-neutral-dark">Paso 3 de 3</p>
   </div>
 
-  {# Intro y campos comparten la rejilla madre (como en el gold oficial) #}
+  {# Intro y campos comparten la rejilla madre cuando la referencia las pone juntas #}
   <div class="grid grid-cols-2 lg:grid-cols-4 gap-lg">
     <div class="col-span-2 lg:col-span-3">
       <p class="-mt-base c-paragraph-base lg:c-paragraph-lg">
