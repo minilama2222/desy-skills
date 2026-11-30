@@ -38,7 +38,7 @@ Si `PROYECTO_NO_EXISTE`, antes va `desy-scaffold-project` (Paso 2). `desy-choose
 
 Cuando la tarea sea **maquetar una página**, el orden no se fía a la memoria:
 escribe el plan en `.desy/<pagina>.plan.md` y **relee el paso que toca antes de
-cada invocación**. Es el mismo orden de la tabla de arriba, con la evidencia de
+cada invocación**. Es el mismo orden de la tabla de arriba, con el **testigo** de
 cada paso.
 
 Al empezar, crea `.desy/` si no existe y el plan con los cinco pasos:
@@ -54,26 +54,33 @@ Al empezar, crea `.desy/` si no existe y el plan con los cinco pasos:
 - [ ] validate-accessibility
 ```
 
-Reglas:
+Trabaja el **primer paso sin `[x]`**: cada paso está bloqueado por el anterior.
+Antes de invocarlo, relee el plan; al volver, escribe su **testigo** y márcalo
+solo si cumple el criterio:
 
-1. **Antes de invocar** una skill de la secuencia, relee el plan y comprueba que
-   el paso anterior está hecho. Si no lo está, vuelve a él.
-2. **Al volver** de cada skill, marca su paso con `[x]` y la evidencia en la
-   misma línea:
-   - `preflight-check — plan creado`
-   - `choose-page-template — plantilla: <id>`
-   - `implement-* — fichero: src/<pagina>.html` (el nombre real del skill que
-     invocaste)
-   - `design-match — tabla: <N> filas, <M> bloqueantes`
-   - `validate-accessibility — h1 ✓ fieldset ✓ labels ✓ skip-link ✓`
-3. Si te saltas un paso, no lo dejes en blanco: escribe
-   `desviación: <paso> — <motivo>` en el plan. Es la única salida del flujo.
-4. Al terminar, escribe `LISTO` solo si los cinco pasos están hechos o
-   declarados como desviación.
+| Paso | Testigo | Está hecho cuando |
+|---|---|---|
+| `preflight-check` | `plan creado` | el plan existe con los cinco pasos |
+| `choose-page-template` | `plantilla: <id>` | la plantilla está elegida y anotada |
+| `implement-*` | `fichero: src/<pagina>.html` | el fichero existe |
+| `design-match` | `tabla: <N> filas, <M> bloqueantes` | la **última** vuelta, sobre el HTML final, deja `0 bloqueantes` o una desviación declarada |
+| `validate-accessibility` | `h1 ✓ fieldset ✓ labels ✓ skip-link ✓` | los cuatro pasan |
 
-El plan es **estado**, no un entregable: no lo pongas en `src/` ni en `dist/`.
-No necesita shell: se escribe y se lee con las herramientas de ficheros. El
-nombre del plan es el mismo que el de la página (`src/<pagina>.html`).
+`design-match` puede llamarse **varias veces**: una línea por vuelta, o la misma
+línea actualizada. La que cierra el paso es la **última**, sobre el HTML final;
+las vueltas anteriores pueden tener bloqueantes.
+
+Márcalo solo si cumple el criterio; si no, escribe
+`desviación: <paso> — <motivo>` o vuelve al paso. Al terminar, escribe `LISTO`
+solo si los cinco pasos están hechos o declarados como desviación.
+
+El plan es **estado**, no un entregable: vive en `.desy/`, no en `src/` ni en
+`dist/`, y se escribe con las herramientas de ficheros. Los cinco pasos de la
+tabla son los que cuentan; los pasos extra (por ejemplo `component-recognizer`)
+son notas y no sustituyen a ninguno.
+
+El plan se lee: en el harness se cruza con las invocaciones del transcript.
+`LISTO` cierra el plan, no la página: los guards de la página siguen mandando.
 
 ## Cómo aplicar
 
