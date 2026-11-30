@@ -92,8 +92,9 @@ El plan es **estado**, no un entregable: vive en `.desy/`, no en `src/` ni en
 tabla son los que cuentan; los pasos extra (por ejemplo `component-recognizer`)
 son notas y no sustituyen a ninguno.
 
-El plan se lee: en el harness se cruza con las invocaciones del transcript.
-`LISTO` cierra el plan, no la página: los guards de la página siguen mandando.
+El plan queda en el proyecto y se puede revisar: el testigo debe coincidir con
+lo que hiciste. `LISTO` cierra el plan, no la página: la página se cierra con
+`desy-validate-accessibility` y el checklist de salida (Paso 5).
 
 ## Cómo aplicar
 
