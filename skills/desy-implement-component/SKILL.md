@@ -459,7 +459,7 @@ Las URLs siguen el patrón: `https://desy.aragon.es/componente-<nombre>-codigo.h
 | **Pestañas (tabs)** | `componente-tabs-codigo.html.md` | `angular-md/demo-tabs.md` |
 
 > **Migas de pan:** son navegación jerárquica. Un texto que solo presenta la
-> sección (por ejemplo, «Mostrar y ocultar» antes del `h1`) es un párrafo o un
+> sección (por ejemplo, «Paso 1 de 3» antes del `h1`) es un párrafo o un
 > subtítulo, no una miga: no uses `componentBreadcrumbs` para texto que no
 > navega.
 >
